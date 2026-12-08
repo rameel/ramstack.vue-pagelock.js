@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
     "target": "es2022",
-    "module": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
     "declaration": true,
-    "outDir": "./dist",
-    "declarationDir": "./dist/types",
-    "moduleResolution": "Bundler"
+    "isolatedDeclarations": true
   },
-  "vueCompilerOptions": {
-    "target": 3.4
-  }
+  "files": [
+    "src/vue-pagelock.ts"
+  ]
 }
