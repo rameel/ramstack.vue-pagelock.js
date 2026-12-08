@@ -1,4 +1,5 @@
-import type { ObjectDirective, ObjectPlugin } from "vue";
+import { toValue, watch } from "vue";
+import type { MaybeRefOrGetter, ObjectDirective, ObjectPlugin } from "vue";
 import { pagelock, pageunlock } from "@ramstack/pagelock";
 
 const key = Symbol();
@@ -25,6 +26,28 @@ export const vPagelock: ObjectDirective<HTMLElement, boolean> = {
 export const PagelockPlugin: ObjectPlugin = {
     install(app) {
         app.directive("pagelock", vPagelock);
+    }
+}
+
+/**
+ * Locks the page scroll while the value is truthy. The lock is released when the value becomes falsy
+ * or when the current effect scope, such as that of the component, is disposed.
+ *
+ * Unlike the directive, the lock is taken before the component updates the DOM,
+ * so styles that apply to the new content don't affect the scrollbar compensation.
+ *
+ * @param {MaybeRefOrGetter<boolean>} [active] - A value, a ref, or a getter. Defaults to `true`:
+ * the page stays locked for the lifetime of the scope.
+ */
+export function usePagelock(active: MaybeRefOrGetter<boolean> = true): void {
+    // Vue runs the callback of an immediate watcher during server-side rendering as well,
+    // and there is no page to lock there.
+    if (typeof document !== "undefined") {
+        watch(() => toValue(active), (value, _, onCleanup) => {
+            if (value) {
+                onCleanup(pagelock());
+            }
+        }, { immediate: true });
     }
 }
 
