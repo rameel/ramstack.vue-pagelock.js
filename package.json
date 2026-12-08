@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rameel/vue-pagelock.git"
+    "url": "git+https://github.com/rameel/ramstack.vue-pagelock.js.git"
   },
   "exports": {
     ".": {
