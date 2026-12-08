@@ -26,6 +26,10 @@ const iife = {
 export default [{
     input,
     external,
+    experimental: {
+        // Don't mark where the code of the bundled @ramstack/pagelock starts with its path in node_modules.
+        attachDebugInfo: "none"
+    },
     output: [{
         file: "dist/vue-pagelock.esm.js",
         format: "esm",
