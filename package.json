@@ -39,7 +39,7 @@
     "vue": "^3.4.0"
   },
   "devDependencies": {
-    "@ramstack/pagelock": "^2.0.1",
+    "@ramstack/pagelock": "^2.0.2",
     "glob": "^15.0.2",
     "rimraf": "^6.1.4",
     "rolldown": "^1.4.0",
