@@ -1,7 +1,12 @@
-import { ObjectDirective, ObjectPlugin } from "vue";
+import type { ObjectDirective, ObjectPlugin } from "vue";
 import { pagelock, pageunlock } from "@ramstack/pagelock";
 
 const key = Symbol();
+
+// An element of the directive holds the function that releases its lock.
+interface LockElement extends HTMLElement {
+    [key]?: (() => void) | null;
+}
 
 export const vPagelock: ObjectDirective<HTMLElement, boolean> = {
     mounted(el, { value }) {
@@ -28,7 +33,7 @@ export {
     pageunlock
 }
 
-function handle(el: HTMLElement, value: boolean) {
+function handle(el: LockElement, value: boolean) {
     if (value) {
         el[key] || (el[key] = pagelock());
     }
@@ -37,7 +42,7 @@ function handle(el: HTMLElement, value: boolean) {
     }
 }
 
-function clear(el: HTMLElement) {
+function clear(el: LockElement) {
     el[key]?.();
     el[key] = null;
 }
