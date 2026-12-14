@@ -1,2 +1,0 @@
-minimumReleaseAgeExclude:
-  - '@ramstack/pagelock@2.0.2'
